@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montgomery Dental Arts | Family &amp; Cosmetic Dentist in East Montgomery, AL</title>
+<meta name="description" content="Montgomery Dental Arts — family, cosmetic and restorative dentistry with Dr. Carl M. Shamburger, Jr., DMD and Dr. Dominique Askew Shamburger, DDS. 10845 Chantilly Drive, Montgomery, AL 36117. Call 334.356.0228.">
+<meta property="og:title" content="Montgomery Dental Arts — Where You're Part of the Family">
+<meta property="og:description" content="Family, cosmetic and restorative dentistry in East Montgomery, AL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.montgomerydentalarts.com/">
+<meta property="og:image" content="https://www.montgomerydentalarts.com/images/banner/banner-alt.jpg">
+<meta name="theme-color" content="#2E1530">
+
+<!-- Fonts: Playfair Display (display, italic accents) + Outfit (UI/body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN) + design tokens -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        plum:    { 950:'#1C0B1F', 900:'#2E1530', 800:'#3F1F42', 700:'#5A2D5C', 500:'#8A5A8C', 300:'#C9A9C6', 200:'#DCC5DA', 100:'#F1E5EF' },
+        blush:   { 50:'#FDF6F3', 100:'#FBECE8', 200:'#F6D3CF', 300:'#EEB3AD', 400:'#E38F88' },
+        apricot: { 200:'#FFD9BC', 300:'#FFC59A', 400:'#FF9A52', 500:'#F9822F' },
+        sage:    { 100:'#E4EEE6', 700:'#2F5D44' }
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Outfit', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        soft: '0 20px 50px -24px rgba(46,21,48,.35)',
+        lift: '0 30px 70px -28px rgba(46,21,48,.5)'
+      }
+    }
+  }
+};
+</script>
+
+<!-- Image fallback: defined early so onerror works before the main script runs.
+     The live clinic images load when this file is opened normally; in sandboxed
+     previews that block remote images, a labelled frame is shown instead. -->
+<script>
+function imgFail(el){
+  if(el.dataset.failed) return; el.dataset.failed = '1';
+  if(el.dataset.fb === 'mini'){ var m = document.createElement('span'); m.className = el.className + ' grid place-items-center bg-blush-200 font-semibold text-plum-700 text-sm'; m.textContent = (el.alt||'?').charAt(0); m.setAttribute('aria-label', el.alt||''); el.replaceWith(m); return; }
+  var d = document.createElement('div');
+  d.className = 'img-fallback ' + (el.className || '');
+  d.setAttribute('role','img'); d.setAttribute('aria-label', el.alt || 'Photo');
+  d.innerHTML = '<span>' + (el.alt || 'Photo') + '</span><small>Clinic photo · loads from montgomerydentalarts.com</small>';
+  el.replaceWith(d);
+}
+</script>
+
+<style>
+  /* Keyframes and effects Tailwind utilities can't express */
+  html{scroll-behavior:smooth;scroll-padding-top:120px}
+  body{overflow-x:clip}
+  .img-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;color:#5A2D5C;
+    background:repeating-linear-gradient(135deg,#FBECE8 0 14px,#F6D3CF 14px 15px),#FBECE8;font:600 15px/1.3 Outfit,sans-serif;width:100%;height:100%}
+  .img-fallback small{font-weight:400;font-size:12px;opacity:.75}
+  /* hero: aurora drift, grid, slides, tilt, spin badge, cycler, shine */
+  @keyframes drift1{50%{transform:translate(-60px,40px) scale(1.08)}}
+  @keyframes drift2{50%{transform:translate(70px,-30px) scale(.94)}}
+  @keyframes drift3{50%{transform:translate(-40px,-50px) scale(1.1)}}
+  .aurora.a1{animation:drift1 18s ease-in-out infinite}.aurora.a2{animation:drift2 22s ease-in-out infinite}.aurora.a3{animation:drift3 26s ease-in-out infinite}
+  .hero-grid{background-image:linear-gradient(rgba(46,21,48,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(46,21,48,.05) 1px,transparent 1px);background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 30%,transparent 75%)}
+  .hero-stage{perspective:1400px}
+  #tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  #tilt [data-z],.hero-stage [data-z]{transform:translateZ(calc(var(--z,0)*1px))}
+  .hero-frame{clip-path:inset(100% 0 0 0 round 36px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .15s}
+  .in .hero-frame{clip-path:inset(0 0 0 0 round 36px)}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+  .slide.on img{transform:scale(1)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spin{animation:spin 16s linear infinite}
+  .spin-badge:hover .spin{animation-duration:5s}.spin-badge:hover>span{transform:rotate(45deg) scale(1.08)}
+  .cycler{grid-template-areas:"c"}
+  .cy{grid-area:c;opacity:0;transform:translateY(60%);transition:opacity .5s,transform .6s cubic-bezier(.2,.75,.15,1);white-space:nowrap}
+  .cy.on{opacity:1;transform:none}.cy.out{opacity:0;transform:translateY(-60%)}
+  @keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}.ping{animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+  .shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s}
+  .shine:hover::after{transform:translateX(120%)}
+  .hthumb .fill{transform-origin:left;transform:scaleX(0)}
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+  [data-reveal].in{opacity:1;transform:none}
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  .split .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.75,.15,1);transition-delay:var(--d,0ms)}
+  .split.in .w>span{transform:none}
+  /* brush underline */
+  .brush path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.2s .9s cubic-bezier(.6,.1,.2,1)}
+  .split.in .brush path{stroke-dashoffset:0}
+  /* marquee */
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .mq{animation:mq 42s linear infinite}
+  .mq.rev{animation-direction:reverse}
+  .mq-wrap:hover .mq,.mq-wrap:focus-within .mq{animation-play-state:paused}
+  /* float */
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .floaty{animation:floaty 6s ease-in-out infinite}
+  .floaty.d2{animation-delay:-3s}
+  /* gallery-light spotlight on dark surfaces */
+  .spot{position:relative;isolation:isolate}
+  .spot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,154,82,.16),transparent 60%);border-radius:inherit}
+  .spot:hover::before{opacity:1}
+  /* underline-draw links */
+  .ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s}
+  .ul:hover,.ul:focus-visible{background-size:100% 1.5px}
+  .group:hover .arrow,.group:focus-visible .arrow{transform:rotate(0deg)}
+  /* header states */
+  #hdr{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  #hdr.hide{transform:translateY(-140%)}
+  #topbar{transition:max-height .4s,opacity .3s}
+  #hdr.scrolled #topbar{max-height:0;opacity:0}
+  #hdr.scrolled #pill{padding-top:.4rem;padding-bottom:.4rem;background:rgba(253,246,243,.86);box-shadow:0 18px 40px -22px rgba(46,21,48,.45)}
+  /* drawer links stagger */
+  #drawer [data-st]{opacity:0;transform:translateX(24px);transition:opacity .45s,transform .45s;transition-delay:calc(var(--i)*55ms + 120ms)}
+  #drawer.open [data-st]{opacity:1;transform:none}
+  /* review crossfade */
+  .rv-in{animation:rvin .7s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rvin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .step-in{animation:stepin .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes stepin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  .no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+  /* floating label inputs */
+  .fl{position:relative}
+  .fl input,.fl textarea{padding-top:1.45rem}
+  .fl label{position:absolute;left:1rem;top:1rem;font-size:16px;color:#8A5A8C;pointer-events:none;transition:all .2s;transform-origin:left top}
+  .fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:.45rem;transform:scale(.74);color:#5A2D5C;font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    [data-reveal],.split .w>span{opacity:1!important;transform:none!important}
+    .brush path{stroke-dashoffset:0}
+    .hero-frame{clip-path:none!important}.cy{opacity:0!important}.cy.on{opacity:1!important}
+  }
+</style>
+
+<!-- Dentist structured data — verified data only -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Dentist",
+  "name":"Montgomery Dental Arts",
+  "url":"https://www.montgomerydentalarts.com/",
+  "image":"https://www.montgomerydentalarts.com/images/banner/banner-alt.jpg",
+  "telephone":"+1-334-356-0228",
+  "address":{"@type":"PostalAddress","streetAddress":"10845 Chantilly Drive","addressLocality":"Montgomery","addressRegion":"AL","postalCode":"36117","addressCountry":"US"},
+  "hasMap":"https://g.page/montgomerydentalarts",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday"],"opens":"07:00","closes":"15:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Friday"],"opens":"08:00","closes":"15:30"}
+  ],
+  "employee":[
+    {"@type":"Person","name":"Dr. Carl M. Shamburger, Jr.","honorificSuffix":"DMD","jobTitle":"Dentist","url":"https://www.montgomerydentalarts.com/dr-carl-shamburger.html"},
+    {"@type":"Person","name":"Dr. Dominique Askew Shamburger","honorificSuffix":"DDS","jobTitle":"Dentist","url":"https://www.montgomerydentalarts.com/dr-dominique-askew-shamburger.html"}
+  ],
+  "sameAs":["https://www.facebook.com/Montgomery-Dental-Arts-1078670382212565/","https://twitter.com/ALdentalfamily","https://www.linkedin.com/company/montgomery-dental-arts","https://www.instagram.com/montgomerydentalarts/"]
+}
+</script>
+</head>
+
+<body class="bg-blush-50 font-sans text-plum-900 antialiased selection:bg-apricot-300">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-plum-900 focus:px-5 focus:py-3 focus:text-white">Skip to content</a>
+
+<!-- =========================================================
+     1–2. TOP BAR + FLOATING GLASS PILL HEADER
+     ========================================================= -->
+<header id="hdr" class="fixed inset-x-0 top-0 z-50">
+  <div id="topbar" class="max-h-12 overflow-hidden bg-plum-900 text-[13px] text-plum-100">
+    <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <p class="flex items-center gap-2"><span class="js-dot h-2 w-2 rounded-full bg-plum-300"></span><span class="js-status">Checking hours…</span></p>
+      <div class="hidden items-center gap-5 md:flex">
+        <a class="ul" href="https://g.page/montgomerydentalarts">10845 Chantilly Dr, Montgomery, AL 36117</a>
+        <a class="ul font-semibold text-apricot-300" href="tel:3343560228">334.356.0228</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-3 pt-3 sm:px-6">
+    <nav id="pill" aria-label="Primary" class="relative mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border border-white/70 bg-blush-50/70 px-3 py-2.5 backdrop-blur-xl transition-all duration-300 sm:px-5">
+      <!-- Official logo from montgomerydentalarts.com -->
+      <a href="https://www.montgomerydentalarts.com/index.html" class="flex min-h-[44px] items-center pl-1" aria-label="Montgomery Dental Arts home">
+        <img src="https://www.montgomerydentalarts.com/images/mda-logo-linear.png" alt="Montgomery Dental Arts" width="490" height="130" class="h-10 w-auto sm:h-12">
+      </a>
+
+      <ul class="hidden items-center gap-1 text-[15px] font-medium lg:flex">
+        <li><a class="rounded-full px-3.5 py-2.5 hover:bg-white/70" href="https://www.montgomerydentalarts.com/about.html">About</a></li>
+        <li><a class="rounded-full px-3.5 py-2.5 hover:bg-white/70" href="https://www.montgomerydentalarts.com/team.html">Our Team</a></li>
+        <li>
+          <button id="megaBtn" class="flex items-center gap-1 rounded-full px-3.5 py-2.5 hover:bg-white/70" aria-expanded="false" aria-controls="mega">Services
+            <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.2 7.5a.75.75 0 0 1 1.06 0L10 11.2l3.7-3.7a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.2 8.56a.75.75 0 0 1 0-1.06Z"/></svg>
+          </button>
+        </li>
+        <li><a class="rounded-full px-3.5 py-2.5 hover:bg-white/70" href="https://www.montgomerydentalarts.com/new-patients.html">New Patients</a></li>
+        <li><a class="rounded-full px-3.5 py-2.5 hover:bg-white/70" href="https://www.montgomerydentalarts.com/reviews.html">Reviews</a></li>
+        <li><a class="rounded-full px-3.5 py-2.5 hover:bg-white/70" href="https://www.montgomerydentalarts.com/contact.html">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:3343560228" class="hidden min-h-[44px] items-center rounded-full px-4 text-[15px] font-semibold hover:bg-white/70 xl:flex">334.356.0228</a>
+        <a href="#book" class="magnetic hidden min-h-[44px] items-center gap-2 rounded-full bg-plum-900 px-5 text-[15px] font-semibold text-white sm:flex">Book a visit
+          <svg class="arrow h-4 w-4 -rotate-45 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg></a>
+        <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-plum-900 text-white lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>
+        </button>
+      </div>
+
+      <!-- Desktop MEGA MENU -->
+      <div id="mega" class="pointer-events-none invisible absolute inset-x-0 top-[calc(100%+12px)] hidden translate-y-2 opacity-0 transition-all duration-300 lg:block" role="region" aria-label="Services menu">
+        <div class="grid grid-cols-12 gap-4 rounded-[28px] border border-white bg-white/95 p-5 shadow-lift backdrop-blur-xl">
+          <div id="megaCols" class="col-span-9 grid grid-cols-3 gap-x-4 gap-y-5"></div>
+          <aside class="spot col-span-3 flex flex-col justify-between overflow-hidden rounded-3xl bg-plum-900 p-6 text-white">
+            <div>
+              <img src="https://www.montgomerydentalarts.com/images/icon-emergency.png" alt="" class="h-12 w-12 object-contain" onerror="this.remove()">
+              <p class="mt-4 font-display text-2xl">Dental emergency?</p>
+              <p class="mt-2 text-sm text-plum-100">Call early — the office offers same-day service for early-morning callers.</p>
+            </div>
+            <a href="tel:3343560228" class="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-apricot-400 px-5 font-semibold text-plum-900">Call 334.356.0228</a>
+          </aside>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Tablet / mobile DRAWER -->
+<div id="scrim" class="fixed inset-0 z-[60] hidden bg-plum-950/50 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="Site menu" class="fixed inset-y-0 right-0 z-[70] flex w-full translate-x-full flex-col overflow-y-auto bg-blush-50 transition-transform duration-500 ease-[cubic-bezier(.2,.75,.15,1)] md:w-[440px]" hidden>
+  <div class="flex items-center justify-between px-5 py-4">
+    <img src="https://www.montgomerydentalarts.com/images/mda-logo-linear.png" alt="Montgomery Dental Arts" width="490" height="130" class="h-11 w-auto">
+    <button id="drawerClose" class="grid h-11 w-11 place-items-center rounded-full bg-plum-900 text-white" aria-label="Close menu">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="px-5">
+    <p data-st style="--i:0" class="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm"><span class="js-dot h-2 w-2 rounded-full bg-plum-300"></span><span class="js-status">Checking hours…</span></p>
+  </div>
+  <ul class="mt-4 flex-1 px-5 font-display text-[26px]">
+    <li data-st style="--i:1"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/about.html">About</a></li>
+    <li data-st style="--i:2"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/team.html">Our Team</a></li>
+    <li data-st style="--i:3" class="border-b border-plum-100">
+      <button id="accBtn" class="flex min-h-[56px] w-full items-center justify-between" aria-expanded="false" aria-controls="accPanel">Services
+        <svg class="h-6 w-6 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div id="accPanel" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500">
+        <div class="overflow-hidden"><ul id="accList" class="pb-4 font-sans text-base"></ul></div>
+      </div>
+    </li>
+    <li data-st style="--i:4"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/new-patients.html">New Patients</a></li>
+    <li data-st style="--i:5"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/financial-options.html">Financial Options</a></li>
+    <li data-st style="--i:6"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/reviews.html">Reviews</a></li>
+    <li data-st style="--i:7"><a class="flex min-h-[56px] items-center border-b border-plum-100" href="https://www.montgomerydentalarts.com/contact.html">Contact</a></li>
+  </ul>
+  <div data-st style="--i:8" class="m-5 rounded-3xl bg-plum-900 p-5 text-white">
+    <a href="https://g.page/montgomerydentalarts" class="text-sm text-plum-100">10845 Chantilly Drive, Montgomery, AL 36117</a>
+    <div class="mt-4 grid grid-cols-3 gap-2">
+      <a href="tel:3343560228" class="flex min-h-[48px] items-center justify-center rounded-full border border-white/30 text-sm font-semibold">Call</a>
+      <a href="#book" class="flex min-h-[48px] items-center justify-center rounded-full bg-apricot-400 text-sm font-semibold text-plum-900">Book</a>
+      <a href="https://g.page/montgomerydentalarts" class="flex min-h-[48px] items-center justify-center rounded-full border border-white/30 text-sm font-semibold">Directions</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- =========================================================
+     3. HERO — framed gallery composition
+     ========================================================= -->
+<section id="hero" class="relative overflow-hidden pt-36 sm:pt-40">
+  <!-- Aurora background: slow drifting colour fields + faint gallery grid -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="aurora a1 absolute -right-40 -top-48 h-[620px] w-[620px] rounded-full bg-blush-300/60 blur-3xl"></div>
+    <div class="aurora a2 absolute -left-40 top-64 h-[440px] w-[440px] rounded-full bg-apricot-200/70 blur-3xl"></div>
+    <div class="aurora a3 absolute right-1/3 top-[55%] h-[360px] w-[360px] rounded-full bg-plum-200/50 blur-3xl"></div>
+    <div class="hero-grid absolute inset-0"></div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 [&>*]:min-w-0">
+    <div class="lg:col-span-6 lg:pt-6">
+      <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-plum-200 bg-white/70 px-4 py-2 text-sm font-medium text-plum-700 backdrop-blur">
+        <span class="relative flex h-2 w-2"><span class="ping absolute inline-flex h-full w-full rounded-full bg-apricot-400 opacity-75"></span><span class="relative h-2 w-2 rounded-full bg-apricot-400"></span></span>
+        Family &amp; cosmetic dentistry · East Montgomery</p>
+
+      <h1 class="split mt-6 font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-semibold leading-[1.02] tracking-tight" data-split>
+        Where you're part of the
+        <span class="relative inline-block italic font-medium">family.
+          <svg class="brush absolute -bottom-2 left-0 h-4 w-full" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 4 160 4 296 10" fill="none" stroke="#FF9A52" stroke-width="7" stroke-linecap="round"/></svg>
+        </span>
+      </h1>
+
+      <!-- word cycler -->
+      <p data-reveal style="--d:300ms" class="mt-6 font-display text-[clamp(1.3rem,2.2vw,1.7rem)] text-plum-700">
+        Gentle, full-service care for
+        <span class="cycler relative inline-grid align-bottom italic text-plum-900" aria-live="off">
+          <span class="cy on">kids.</span><span class="cy">parents.</span><span class="cy">grandparents.</span><span class="cy">every smile.</span>
+        </span>
+      </p>
+
+      <p data-reveal style="--d:400ms" class="mt-5 max-w-xl text-lg leading-relaxed text-plum-700">
+        Drs. Dominique Askew Shamburger and Carl Shamburger, Jr. and their team welcome families to their East Montgomery office — with a focus on your overall health and dentistry that's easy to access.</p>
+
+      <div data-reveal style="--d:520ms" class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#book" class="magnetic shine group relative inline-flex min-h-[56px] items-center gap-3 overflow-hidden rounded-full bg-plum-900 pl-7 pr-2 text-base font-semibold text-white shadow-soft">
+          Book an appointment
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-apricot-400 text-plum-900"><svg class="arrow h-5 w-5 -rotate-45 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg></span>
+        </a>
+        <a href="tel:3343560228" class="inline-flex min-h-[56px] items-center gap-2 rounded-full border border-plum-200 bg-white/60 px-6 font-semibold backdrop-blur hover:border-plum-900">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          334.356.0228</a>
+      </div>
+
+      <!-- quick service chips -->
+      <ul data-reveal style="--d:620ms" class="mt-8 flex flex-wrap gap-2 text-sm font-medium">
+        <li><a href="https://www.montgomerydentalarts.com/family-dentistry.html" class="inline-flex min-h-[40px] items-center rounded-full bg-white/70 px-4 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white">Family dentistry</a></li>
+        <li><a href="https://www.montgomerydentalarts.com/cosmetic-dentistry.html" class="inline-flex min-h-[40px] items-center rounded-full bg-white/70 px-4 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white">Cosmetic</a></li>
+        <li><a href="https://www.montgomerydentalarts.com/clear-orthodontics.html" class="inline-flex min-h-[40px] items-center rounded-full bg-white/70 px-4 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white">SureSmile® aligners</a></li>
+        <li><a href="https://www.montgomerydentalarts.com/facial-esthetics.html" class="inline-flex min-h-[40px] items-center rounded-full bg-white/70 px-4 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white">Facial esthetics</a></li>
+      </ul>
+
+      <!-- Doctor + team avatar stack -->
+      <div data-reveal style="--d:720ms" class="mt-8 flex items-center gap-4">
+        <div class="flex -space-x-3">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-plum-900 font-display text-sm italic text-apricot-300 ring-4 ring-blush-50" title="Dr. Carl M. Shamburger, Jr., DMD">CS</span>
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-plum-700 font-display text-sm italic text-blush-200 ring-4 ring-blush-50" title="Dr. Dominique Askew Shamburger, DDS">DS</span>
+          <img src="https://www.montgomerydentalarts.com/images/team-rachel.jpg" alt="Rachel, lead assistant and hygienist" data-fb="mini" class="h-12 w-12 rounded-full object-cover ring-4 ring-blush-50" onerror="imgFail(this)">
+          <img src="https://www.montgomerydentalarts.com/images/team-tiffany.jpg" alt="Tiffany, senior front office specialist" data-fb="mini" class="h-12 w-12 rounded-full object-cover ring-4 ring-blush-50" onerror="imgFail(this)">
+        </div>
+        <p class="text-sm leading-snug text-plum-700"><strong class="text-plum-900">Two doctors, one family practice</strong><br>plus a team of eight</p>
+      </div>
+    </div>
+
+    <!-- =====  Hero art: 3D-tilt gallery frame with crossfading slides  ===== -->
+    <div class="relative lg:col-span-6" id="heroArt">
+      <div data-reveal style="--d:150ms" class="hero-stage relative ml-auto w-full max-w-[540px]">
+        <div class="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5]">
+          <div id="tilt" class="absolute inset-0">
+            <!-- main frame: slideshow -->
+            <figure class="hero-frame absolute inset-0 rounded-[36px] bg-white p-3 shadow-lift sm:p-4">
+              <div id="heroSlides" class="relative h-full w-full overflow-hidden rounded-[26px] bg-blush-100" aria-roledescription="slideshow" aria-label="Montgomery Dental Arts photos"></div>
+              <figcaption class="absolute inset-x-6 bottom-6 flex items-end justify-end gap-3 sm:inset-x-8 sm:bottom-8">
+                <span class="rounded-2xl bg-white/85 px-4 py-3 shadow-soft backdrop-blur-xl">
+                  <span class="block text-[11px] font-semibold uppercase tracking-[.18em] text-plum-500">On view · <span id="slideNo">01</span></span>
+                  <span id="slideCap" class="block font-display text-lg leading-tight">The doctors</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <!-- inset photo -->
+            <figure data-z="60" class="absolute -bottom-10 -left-3 w-[42%] rounded-[24px] bg-white p-2 shadow-lift sm:-left-12">
+              <div class="aspect-[4/3] overflow-hidden rounded-[18px]">
+                <img src="https://www.montgomerydentalarts.com/images/banner/banner-3.jpg" alt="Montgomery Dental Arts reception area" decoding="async" class="sharp h-full w-full object-cover" onerror="imgFail(this)">
+              </div>
+            </figure>
+
+            <!-- glass placard: doctors -->
+            <div data-z="80" class="floaty absolute -right-2 top-8 max-w-[220px] rounded-2xl border border-white/60 bg-white/70 p-4 shadow-soft backdrop-blur-xl sm:-right-8">
+              <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-plum-500">Your dentists</p>
+              <p class="mt-1 font-display text-lg leading-tight">Drs. Shamburger</p>
+              <p class="mt-1 text-[13px] text-plum-700">DMD &amp; DDS · husband-and-wife family &amp; cosmetic dentists</p>
+            </div>
+
+            <!-- glass placard: live hours -->
+            <div data-z="70" class="floaty d2 absolute top-[44%] -right-2 rounded-2xl border border-white/20 bg-plum-900/85 p-4 text-white shadow-soft backdrop-blur-xl sm:-right-6">
+              <p class="flex items-center gap-2 text-sm font-semibold"><span class="js-dot h-2 w-2 rounded-full bg-plum-300"></span><span class="js-status-short">Hours</span></p>
+              <p class="mt-1 text-[13px] text-plum-100">Same-day care for early callers</p>
+            </div>
+          </div>
+
+          <!-- rotating text badge -->
+          <a href="#book" data-z="90" class="spin-badge absolute -left-5 -top-6 z-10 hidden h-[118px] w-[118px] place-items-center rounded-full bg-plum-900 text-white shadow-lift sm:grid" aria-label="Book a visit">
+            <svg class="spin absolute inset-0 h-full w-full" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+              <text fill="#FFC59A" font-size="10.5" font-family="Outfit" font-weight="600" letter-spacing="1.5"><textPath href="#circ" textLength="272" lengthAdjust="spacingAndGlyphs">BOOK A VISIT • DENTAL ARTS • MONTGOMERY •</textPath></text>
+            </svg>
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-apricot-400 text-plum-900 transition-transform duration-300">
+              <svg class="h-5 w-5 -rotate-45" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg></span>
+          </a>
+        </div>
+
+        <!-- slide controls: labelled chips with timer fill -->
+        <div class="mt-16 flex items-center justify-end gap-2">
+          <div id="heroThumbs" role="tablist" aria-label="Choose photo" class="no-sb flex gap-2 overflow-x-auto"></div>
+          <button id="heroPlay" type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-plum-200 bg-white/70 text-sm" aria-label="Pause slideshow">❚❚</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- info bar -->
+  <div class="relative mx-auto mt-20 max-w-7xl px-4 sm:px-6">
+    <div data-reveal class="grid gap-px overflow-hidden rounded-3xl bg-plum-100 sm:grid-cols-3">
+      <a href="https://g.page/montgomerydentalarts" class="group flex items-center gap-3 bg-white px-6 py-5 hover:bg-blush-100">
+        <svg class="h-5 w-5 shrink-0 text-plum-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="text-sm"><span class="block text-plum-500">Visit</span><span class="font-semibold">10845 Chantilly Dr, Montgomery</span></span></a>
+      <div class="flex items-center gap-3 bg-white px-6 py-5">
+        <svg class="h-5 w-5 shrink-0 text-plum-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="text-sm"><span class="block text-plum-500">Today</span><span class="js-today font-semibold">—</span></span></div>
+      <a href="tel:3343560228" class="flex items-center gap-3 bg-white px-6 py-5 hover:bg-blush-100">
+        <svg class="h-5 w-5 shrink-0 text-plum-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <span class="text-sm"><span class="block text-plum-500">Call</span><span class="font-semibold">334.356.0228</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. SERVICES MARQUEE (two rows, opposite directions)
+     ========================================================= -->
+<section aria-label="Services overview" class="mq-wrap mt-20 space-y-3 overflow-hidden py-6">
+  <div class="flex w-max mq" id="mq1"></div>
+  <div class="flex w-max mq rev" id="mq2"></div>
+</section>
+
+<!-- =========================================================
+     5. ABOUT BENTO
+     ========================================================= -->
+<section id="about" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+  <div class="grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+    <div data-reveal class="rounded-[32px] bg-white p-8 shadow-soft md:col-span-6 lg:col-span-5 lg:p-10">
+      <p class="text-sm font-semibold text-plum-500">About the practice</p>
+      <h2 class="split mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05]" data-split>Privately owned, <em class="font-medium">locally</em> run.</h2>
+      <p class="mt-5 leading-relaxed text-plum-700">Montgomery Dental Arts delivers comprehensive family dental care in a modern, compassionate, patient-centered setting. The team pledges great customer service, current techniques and technology, care that meets American Dental Association and Alabama Dental Board standards — and to be good neighbors in the community.</p>
+      <a href="https://www.montgomerydentalarts.com/about.html" class="group mt-7 inline-flex min-h-[44px] items-center gap-2 font-semibold"><span class="ul">Read our story</span>
+        <svg class="arrow h-4 w-4 -rotate-45 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg></a>
+    </div>
+    <figure data-reveal style="--d:100ms" class="group relative min-h-[320px] overflow-hidden rounded-[32px] md:col-span-6 lg:col-span-7">
+      <img src="https://www.montgomerydentalarts.com/images/office/ot-01.jpg" alt="Montgomery Dental Arts office building exterior" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="imgFail(this)">
+      <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/80 px-4 py-2 text-sm font-medium backdrop-blur">Chantilly Station Shopping Center · near Home Depot &amp; Wal-Mart</figcaption>
+    </figure>
+    <!-- Verified stat tiles only -->
+    <div data-reveal style="--d:0ms"   class="rounded-[28px] bg-plum-900 p-7 text-white md:col-span-3 lg:col-span-3"><p class="font-display text-6xl"><span data-count="2">0</span></p><p class="mt-2 text-plum-100">Doctors — DMD &amp; DDS</p></div>
+    <div data-reveal style="--d:80ms"  class="rounded-[28px] bg-apricot-400 p-7 md:col-span-3 lg:col-span-3"><p class="font-display text-6xl"><span data-count="8">0</span></p><p class="mt-2 font-medium">Team members beside them</p></div>
+    <div data-reveal style="--d:160ms" class="rounded-[28px] bg-blush-200 p-7 md:col-span-3 lg:col-span-3"><p class="font-display text-6xl"><span data-count="12">0</span></p><p class="mt-2 font-medium">Dental services under one roof</p></div>
+    <figure data-reveal style="--d:240ms" class="group relative min-h-[200px] overflow-hidden rounded-[28px] md:col-span-3 lg:col-span-3">
+      <img src="https://www.montgomerydentalarts.com/images/office/ot-07.jpg" alt="Digital dental technology in the office" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="imgFail(this)">
+      <a href="https://www.montgomerydentalarts.com/office-tour.html" class="absolute bottom-3 left-3 inline-flex min-h-[44px] items-center rounded-full bg-white/85 px-4 text-sm font-semibold backdrop-blur">Take the office tour →</a>
+    </figure>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. SERVICES — interactive tabs
+     ========================================================= -->
+<section id="services" class="bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-sm font-semibold text-plum-500">Services</p>
+        <h2 class="split mt-3 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.04]" data-split>Every smile, from first <em class="font-medium">check-up</em> to finishing touch.</h2>
+      </div>
+      <a href="https://www.montgomerydentalarts.com/family-dentistry.html" class="ul font-semibold">All family dentistry</a>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div id="svcTabs" role="tablist" aria-label="Dental services" aria-orientation="vertical"
+           class="no-sb -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"></div>
+      <div id="svcPanel" role="tabpanel" tabindex="0" class="min-w-0 self-start lg:sticky lg:top-28 lg:col-span-8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. DOCTORS — dark gallery room with spotlight
+     ========================================================= -->
+<section id="doctors" class="spot bg-plum-950 py-20 text-white lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <p class="text-sm font-semibold text-apricot-300">Meet the doctors</p>
+    <h2 class="split mt-3 max-w-3xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.04]" data-split>A husband-and-wife team with a <em class="font-medium text-apricot-300">shared</em> practice.</h2>
+
+    <figure data-reveal class="group relative mt-12 overflow-hidden rounded-[32px] bg-plum-900 p-2">
+      <div class="aspect-[16/9] overflow-hidden rounded-[26px] sm:aspect-[21/9]">
+        <img src="https://www.montgomerydentalarts.com/images/banner/banner-alt.jpg" alt="Dr. Carl Shamburger and Dr. Dominique Askew Shamburger" class="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" loading="lazy" onerror="imgFail(this)">
+      </div>
+    </figure>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2" id="docCards"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     8. TEAM — draggable carousel
+     ========================================================= -->
+<section id="team" class="py-20 lg:py-28" aria-roledescription="carousel" aria-label="Our team">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-sm font-semibold text-plum-500">Our team</p>
+        <h2 class="split mt-3 font-display text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.04]" data-split>The people who make it <em class="font-medium">feel</em> like family.</h2>
+      </div>
+      <div class="flex gap-2">
+        <button id="tmPrev" class="grid h-12 w-12 place-items-center rounded-full border border-plum-200 hover:bg-plum-900 hover:text-white" aria-label="Previous team members">←</button>
+        <button id="tmNext" class="grid h-12 w-12 place-items-center rounded-full bg-plum-900 text-white hover:bg-plum-700" aria-label="Next team members">→</button>
+      </div>
+    </div>
+  </div>
+  <div id="tmTrack" tabindex="0" aria-label="Team members, use arrow keys to scroll"
+       class="no-sb mt-10 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:scroll-px-6 sm:px-6 lg:scroll-px-[max(1.5rem,calc((100vw_-_80rem)/2_+_1.5rem))] lg:px-[max(1.5rem,calc((100vw_-_80rem)/2_+_1.5rem))]"></div>
+  <div class="mx-auto mt-6 max-w-7xl px-4 sm:px-6"><div class="h-1 overflow-hidden rounded-full bg-plum-100"><div id="tmBar" class="h-full w-1/4 rounded-full bg-plum-900 transition-[width] duration-200"></div></div></div>
+</section>
+
+<!-- =========================================================
+     9. REVIEWS — advanced slider (real testimonials only)
+     ========================================================= -->
+<section id="reviews" class="spot bg-plum-900 py-20 text-white lg:py-28" aria-roledescription="carousel" aria-label="Patient testimonials">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-sm font-semibold text-apricot-300">In our patients' words</p>
+        <h2 class="split mt-3 font-display text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.04]" data-split>Kind words from <em class="font-medium text-apricot-300">our</em> families.</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="rvCount" class="mr-2 font-display text-lg tabular-nums text-plum-100">01 / 12</span>
+        <button id="rvPrev" class="grid h-12 w-12 place-items-center rounded-full border border-white/25 hover:bg-white hover:text-plum-900" aria-label="Previous review">←</button>
+        <button id="rvNext" class="grid h-12 w-12 place-items-center rounded-full bg-apricot-400 text-plum-900 hover:bg-apricot-300" aria-label="Next review">→</button>
+      </div>
+    </div>
+
+    <div id="rvStage" class="mt-12 grid grid-cols-1 gap-5 [&>*]:min-w-0 md:grid-cols-2 lg:grid-cols-12">
+      <article id="rvFeat" class="relative touch-pan-y select-none rounded-[32px] bg-white p-8 text-plum-900 sm:p-12 lg:col-span-8" aria-live="polite"></article>
+      <div id="rvSide" class="hidden flex-col gap-5 md:flex lg:col-span-4"></div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-6">
+      <div id="rvDots" class="flex flex-wrap gap-1" role="tablist" aria-label="Choose review"></div>
+      <div class="h-1 min-w-[120px] flex-1 overflow-hidden rounded-full bg-white/15"><div id="rvBar" class="h-full w-0 rounded-full bg-apricot-400"></div></div>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3 text-sm">
+      <a href="https://www.montgomerydentalarts.com/reviews.html" class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 font-semibold hover:bg-white hover:text-plum-900">Read all testimonials</a>
+      <a href="https://g.page/montgomerydentalarts/review?gm" class="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 font-semibold text-plum-900 hover:bg-apricot-300">Leave us a Google review</a>
+      <a href="https://www.facebook.com/pg/montgomerydentalarts/reviews/" class="inline-flex min-h-[44px] items-center px-2 font-semibold"><span class="ul">Review on Facebook</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     10. APPOINTMENT BOOKING WIZARD (design preview — no backend)
+     ========================================================= -->
+<section id="book" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <p class="text-sm font-semibold text-plum-500">Request an appointment</p>
+    <h2 class="split mt-3 max-w-3xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-semibold leading-[1.04]" data-split>Pick a time that <em class="font-medium">works</em> for you.</h2>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Wizard -->
+      <form id="wiz" novalidate class="min-w-0 self-start rounded-[32px] bg-white p-5 shadow-soft sm:p-8 lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-semibold"><span id="wzLabel">Step 1 of 4</span> · <span id="wzName" class="text-plum-500">Service</span></p>
+          <div id="wzSum" class="flex flex-wrap gap-1.5 text-xs" aria-live="polite"></div>
+        </div>
+        <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-plum-100"><div id="wzBar" class="h-full w-1/4 rounded-full bg-gradient-to-r from-plum-700 to-apricot-400 transition-[width] duration-500"></div></div>
+
+        <!-- Step 1 -->
+        <fieldset data-step="1" class="mt-8">
+          <legend class="font-display text-2xl">What can we help with?</legend>
+          <div class="mt-5 inline-flex rounded-full bg-blush-100 p-1" role="radiogroup" aria-label="Patient type">
+            <button type="button" data-pt="new" role="radio" aria-checked="true" class="min-h-[44px] rounded-full bg-plum-900 px-5 text-sm font-semibold text-white">New patient</button>
+            <button type="button" data-pt="existing" role="radio" aria-checked="false" class="min-h-[44px] rounded-full px-5 text-sm font-semibold">Existing patient</button>
+          </div>
+          <div id="wzSvc" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Service"></div>
+          <p class="err mt-3 hidden text-sm font-medium text-red-700" id="e1">Choose a service to continue — or pick “Not sure yet”.</p>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset data-step="2" class="mt-8 hidden">
+          <legend class="font-display text-2xl">Choose a day &amp; time</legend>
+          <div class="mt-5 flex items-center gap-2">
+            <button type="button" id="dsPrev" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-plum-200" aria-label="Earlier dates">←</button>
+            <div id="dateStrip" class="no-sb flex flex-1 snap-x gap-2 overflow-x-auto py-1" role="radiogroup" aria-label="Date"></div>
+            <button type="button" id="dsNext" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-plum-200" aria-label="Later dates">→</button>
+          </div>
+          <p class="mt-2 text-xs text-plum-500">Closed days are greyed out. Times follow posted office hours (Central Time).</p>
+          <div id="slots" class="mt-6 space-y-5"></div>
+          <label class="mt-5 flex min-h-[44px] cursor-pointer items-center gap-3 rounded-2xl border border-plum-100 px-4">
+            <input id="flex" type="checkbox" class="h-5 w-5 accent-[#2E1530]"> <span class="text-sm font-medium">I'm flexible — call me with the first available time</span>
+          </label>
+          <p class="err mt-3 hidden text-sm font-medium text-red-700" id="e2">Pick a date and time, or tick “I'm flexible”.</p>
+        </fieldset>
+
+        <!-- Step 3 — PLACEHOLDER fields: the live site has no appointment form -->
+        <fieldset data-step="3" class="mt-8 hidden">
+          <legend class="font-display text-2xl">Your details</legend>
+          <p class="mt-1 text-xs text-plum-500">Placeholder fields — confirm with the practice which details they want to collect.</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="fl"><input id="fFirst" name="first" autocomplete="given-name" placeholder=" " class="peer w-full rounded-2xl border border-plum-200 bg-blush-50 px-4 pb-2 text-base outline-none focus:border-plum-900 focus:ring-4 focus:ring-apricot-200"><label for="fFirst">First name</label><p class="err invisible mt-1 h-5 text-[13px] text-red-700" aria-live="polite">Please add your first name.</p></div>
+            <div class="fl"><input id="fLast" name="last" autocomplete="family-name" placeholder=" " class="w-full rounded-2xl border border-plum-200 bg-blush-50 px-4 pb-2 text-base outline-none focus:border-plum-900 focus:ring-4 focus:ring-apricot-200"><label for="fLast">Last name</label><p class="err invisible mt-1 h-5 text-[13px] text-red-700" aria-live="polite">Please add your last name.</p></div>
+            <div class="fl"><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " class="w-full rounded-2xl border border-plum-200 bg-blush-50 px-4 pb-2 text-base outline-none focus:border-plum-900 focus:ring-4 focus:ring-apricot-200"><label for="fPhone">Mobile phone</label><p class="err invisible mt-1 h-5 text-[13px] text-red-700" aria-live="polite">Enter a 10-digit phone number.</p></div>
+            <div class="fl"><input id="fEmail" name="email" type="email" autocomplete="email" placeholder=" " class="w-full rounded-2xl border border-plum-200 bg-blush-50 px-4 pb-2 text-base outline-none focus:border-plum-900 focus:ring-4 focus:ring-apricot-200"><label for="fEmail">Email</label><p class="err invisible mt-1 h-5 text-[13px] text-red-700" aria-live="polite">That email doesn't look quite right.</p></div>
+            <div class="sm:col-span-2">
+              <p class="text-sm font-semibold">Best way to reach you</p>
+              <div class="mt-2 flex flex-wrap gap-2" id="contactPref">
+                <label class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-plum-200 px-4 has-[:checked]:border-plum-900 has-[:checked]:bg-plum-900 has-[:checked]:text-white"><input type="radio" name="pref" value="Call" checked class="sr-only">Call</label>
+                <label class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-plum-200 px-4 has-[:checked]:border-plum-900 has-[:checked]:bg-plum-900 has-[:checked]:text-white"><input type="radio" name="pref" value="Text" class="sr-only">Text</label>
+                <label class="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-plum-200 px-4 has-[:checked]:border-plum-900 has-[:checked]:bg-plum-900 has-[:checked]:text-white"><input type="radio" name="pref" value="Email" class="sr-only">Email</label>
+              </div>
+            </div>
+            <div class="fl sm:col-span-2"><textarea id="fNotes" rows="3" placeholder=" " class="w-full rounded-2xl border border-plum-200 bg-blush-50 px-4 pb-2 text-base outline-none focus:border-plum-900 focus:ring-4 focus:ring-apricot-200"></textarea><label for="fNotes">Anything we should know? (optional)</label></div>
+            <label class="flex items-start gap-3 sm:col-span-2"><input id="fConsent" type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-[#2E1530]"><span class="text-sm text-plum-700">I agree to be contacted about this request. I understand this is a request, not a confirmed appointment.</span></label>
+            <p class="err hidden text-sm font-medium text-red-700 sm:col-span-2" id="eConsent">Please tick the consent box.</p>
+          </div>
+        </fieldset>
+
+        <!-- Step 4 -->
+        <fieldset data-step="4" class="mt-8 hidden">
+          <legend class="font-display text-2xl">Review your request</legend>
+          <div id="review" class="mt-5 grid gap-3 sm:grid-cols-3"></div>
+        </fieldset>
+
+        <!-- Honest preview state -->
+        <div id="done" class="mt-8 hidden rounded-3xl bg-plum-900 p-8 text-white" tabindex="-1">
+          <p class="inline-flex rounded-full bg-apricot-400 px-3 py-1 text-xs font-bold text-plum-900">Design preview</p>
+          <p class="mt-4 font-display text-3xl">Not sent yet.</p>
+          <p class="mt-3 max-w-lg text-plum-100">This booking form isn't connected to the practice's system, so your request has <strong>not</strong> been sent. To book, please call the office at <strong class="text-white">334.356.0228</strong>.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="tel:3343560228" class="inline-flex min-h-[48px] items-center rounded-full bg-apricot-400 px-6 font-semibold text-plum-900">Call 334.356.0228</a>
+            <button type="button" id="restart" class="min-h-[48px] rounded-full border border-white/30 px-6 font-semibold">Start over</button>
+          </div>
+        </div>
+
+        <div id="wzNav" class="mt-8 flex items-center justify-between gap-3 border-t border-plum-100 pt-6">
+          <button type="button" id="wzBack" class="invisible min-h-[48px] rounded-full px-5 font-semibold hover:bg-blush-100">← Back</button>
+          <button type="button" id="wzNext" class="magnetic inline-flex min-h-[48px] items-center gap-2 rounded-full bg-plum-900 px-7 font-semibold text-white">Continue →</button>
+        </div>
+      </form>
+
+      <!-- Side rail -->
+      <aside class="space-y-4 lg:col-span-4">
+        <div class="rounded-[28px] bg-blush-100 p-6">
+          <p class="font-display text-xl">What happens next</p>
+          <ol class="mt-4 space-y-4 text-sm">
+            <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-plum-900 text-xs font-bold text-white">1</span><span>The front office reviews your request during office hours.</span></li>
+            <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-plum-900 text-xs font-bold text-white">2</span><span>They contact you to confirm a time that's actually open.</span></li>
+            <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-plum-900 text-xs font-bold text-white">3</span><span>New patients: complete the <a class="ul font-semibold" href="https://www.montgomerydentalarts.com/pdf/PtRegistrationForms.pdf">registration forms</a> and bring a medication list, photo ID and insurance card.</span></li>
+          </ol>
+        </div>
+        <div class="rounded-[28px] bg-white p-6 shadow-soft">
+          <button id="hrsBtn" class="flex w-full items-center justify-between font-display text-xl lg:pointer-events-none" aria-expanded="false" aria-controls="hrsList">Office hours <span class="text-sm font-sans text-plum-500 lg:hidden">Show</span></button>
+          <ul id="hrsList" class="mt-4 hidden space-y-1 text-sm lg:block"></ul>
+        </div>
+        <a href="tel:3343560228" class="spot group flex items-center justify-between rounded-[28px] bg-plum-900 p-6 text-white">
+          <span><span class="block text-sm text-plum-100">Prefer to talk?</span><span class="font-display text-2xl">334.356.0228</span></span>
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-apricot-400 text-plum-900 transition-transform group-hover:rotate-[-45deg]">→</span>
+        </a>
+        <div class="rounded-[28px] border-2 border-dashed border-apricot-400 p-6">
+          <p class="font-semibold">Toothache or broken tooth?</p>
+          <p class="mt-1 text-sm text-plum-700">Call first thing in the morning — same-day service is offered for early-morning callers.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     11. PATIENT RESOURCES
+     ========================================================= -->
+<section id="resources" class="bg-white py-20 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <h2 class="split font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05]" data-split>Patient <em class="font-medium">resources</em></h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="resGrid"></div>
+    <p class="mt-6 rounded-2xl bg-blush-100 px-5 py-4 text-sm text-plum-700"><strong class="text-plum-900">Insurance note:</strong> the office accepts most major dental insurance plans. As of January 1, 2025 it no longer participates with United Healthcare AARP and DSNP plans.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     12. DENTAL TIPS (the site has no dated blog)
+     ========================================================= -->
+<section id="tips" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="split font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05]" data-split>Dental <em class="font-medium">tips</em> from the office</h2>
+      <a href="https://www.montgomerydentalarts.com/dental-tips.html" class="ul font-semibold">All tips</a>
+    </div>
+    <div id="tipGrid" class="mt-10 grid gap-4 md:grid-cols-6"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     13. FOOTER
+     ========================================================= -->
+<footer class="spot relative overflow-hidden bg-plum-950 pb-10 text-plum-100">
+  <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-[32px] bg-apricot-400 p-8 text-plum-900 sm:p-12 md:flex-row md:items-center">
+      <p class="max-w-xl font-display text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.05]">Ready to join the <em class="font-medium">family?</em></p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#book" class="inline-flex min-h-[52px] items-center rounded-full bg-plum-900 px-7 font-semibold text-white">Book a visit</a>
+        <a href="tel:3343560228" class="inline-flex min-h-[52px] items-center rounded-full border-2 border-plum-900 px-7 font-semibold">334.356.0228</a>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href="https://www.montgomerydentalarts.com/index.html" class="inline-block rounded-2xl bg-white px-4 py-3" aria-label="Montgomery Dental Arts home">
+          <img src="https://www.montgomerydentalarts.com/images/mda-logo-linear.png" alt="Montgomery Dental Arts" width="490" height="130" class="h-14 w-auto" loading="lazy">
+        </a>
+        <p class="mt-2 italic">Where you're part of the family.</p>
+        <a href="https://g.page/montgomerydentalarts" class="ul mt-5 inline-block">10845 Chantilly Drive<br>Montgomery, AL 36117</a>
+        <p class="mt-3"><a href="tel:3343560228" class="ul font-semibold text-white">334.356.0228</a></p>
+        <div class="mt-5 flex gap-2" id="social"></div>
+      </div>
+      <div class="lg:col-span-3"><p class="font-semibold text-white">Hours</p><ul id="ftHours" class="mt-3 space-y-1 text-sm"></ul></div>
+      <div class="lg:col-span-2"><p class="font-semibold text-white">Practice</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/about.html">About</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/team.html">Our Team</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/office-tour.html">Office Tour</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/community.html">Community</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/safety-measures.html">Safety Measures</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/reviews.html">Reviews</a></li>
+          <li><a class="ul" href="https://www.montgomerydentalarts.com/contact.html">Contact</a></li>
+        </ul></div>
+      <div class="lg:col-span-3"><p class="font-semibold text-white">Services</p><ul id="ftSvc" class="mt-3 grid grid-cols-1 gap-2 text-sm"></ul></div>
+    </div>
+
+    <p aria-hidden="true" class="pointer-events-none mt-12 select-none whitespace-nowrap font-display text-[clamp(3rem,13vw,12rem)] font-semibold italic leading-none text-white/[.05]">Dental Arts</p>
+
+    <div class="flex flex-col gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="yr"></span> Montgomery Dental Arts · <a class="ul" href="https://www.montgomerydentalarts.com/terms.html">Terms of Use</a> · <a class="ul" href="https://www.montgomerydentalarts.com/pdf/MDA-HIPAA-NOTICE.pdf">HIPAA Notice</a> · <a class="ul" href="https://www.montgomerydentalarts.com/accessibility.html">Accessibility</a></p>
+      <button id="toTop" class="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-white/20 px-4 hover:bg-white hover:text-plum-900">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+{
+/* =========================================================
+   DATA — move into Drupal (SDC props / Views) later
+   ========================================================= */
+const SITE = 'https://www.montgomerydentalarts.com/';
+const IMG  = SITE + 'images/';
+const TZ   = 'America/Chicago';
+// Office hours in minutes from midnight, keyed by weekday (0 = Sunday). Wednesday & weekends not listed on site → closed.
+const HOURS = {1:[420,930], 2:[480,930], 4:[420,930], 5:[480,930]};
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+// Simple line icons (illustrative)
+const IC = {
+  tooth:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.3 4.3 2 7 .6 2.5.8 6.5 2.5 6.5S9.5 16 12 16s2.8 5 4.5 5 1.9-4 2.5-6.5c.7-2.7 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/>',
+  kid:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  bond:'<path d="M4 20 14 10M14 4l6 6-4 4-6-6 4-4Z"/>',
+  implant:'<path d="M8 3h8v5H8zM9 8h6l-1 13h-4L9 8ZM9 12h6M9.5 16h5"/>',
+  crown:'<path d="M4 18h16M5 18 4 7l5 4 3-6 3 6 5-4-1 11"/>',
+  face:'<circle cx="12" cy="12" r="9"/><path d="M8 10c.5-1 1.5-1 2 0M14 10c.5-1 1.5-1 2 0M8.5 15c2 2 5 2 7 0"/>',
+  gum:'<path d="M3 9c3-3 15-3 18 0M5 9v4c0 2 1 4 2 4s1-3 2-3 1 3 3 3 2-3 3-3 1 3 2 3 2-2 2-4V9"/>',
+  root:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.3 4.3 2 7 .6 2.5.8 6.5 2.5 6.5S9.5 16 12 16s2.8 5 4.5 5 1.9-4 2.5-6.5c.7-2.7 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/><path d="M12 7v6"/>',
+  sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12h6M12 9v6"/>',
+  align:'<path d="M3 10c0-3 4-5 9-5s9 2 9 5-4 5-9 5-9-2-9-5Z"/><path d="M7 9v2M10 8.5v3M14 8.5v3M17 9v2"/>',
+  jaw:'<path d="M4 8c0 6 3 12 8 12s8-6 8-12M4 8l3-4M20 8l-3-4"/><path d="M9 14h6"/>',
+  sedation:'<path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11Z"/>'
+};
+const icon = (k, cls='h-6 w-6') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.tooth}</svg>`;
+
+// Service categories (category pages are real; grouping of services is a design choice)
+const CATS = [
+  {name:'Family Dentistry',      url:'family-dentistry.html',     tone:'bg-blush-200'},
+  {name:'Cosmetic Dentistry',    url:'cosmetic-dentistry.html',   tone:'bg-apricot-200'},
+  {name:'Restorative Dentistry', url:'restorative-dentistry.html',tone:'bg-plum-100'},
+  {name:'Facial Esthetics',      url:'facial-esthetics.html',     tone:'bg-sage-100'},
+  {name:'Sedation Dentistry',    url:'sedation-dentistry.html',   tone:'bg-blush-100'}
+];
+const SERVICES = [
+  {name:'Check-Ups & Cleanings',      url:'dental-cleanings.html',      cat:0, ic:'tooth',   desc:'Routine exams and professional cleanings, including an oral cancer screening for adults and teens at regular check-ups.'},
+  {name:"Children's Dentistry",       url:'childrens-dentistry.html',   cat:0, ic:'kid',     desc:'Gentle visits that help kids build healthy habits early — and feel at ease in the chair.'},
+  {name:'Periodontal (Gum) Health',   url:'periodontal-health.html',    cat:0, ic:'gum',     desc:'Care that keeps gums healthy — an important link between your mouth and your overall health.'},
+  {name:'Cosmetic Bonding',           url:'dental-bonding.html',        cat:1, ic:'bond',    desc:'Tooth-colored bonding to repair chips, close small gaps and refine the shape of teeth.'},
+  {name:'Esthetic Crowns & Veneers',  url:'dental-crowns-veneers.html', cat:1, ic:'crown',   desc:'Natural-looking crowns and veneers to restore strength and transform the look of a smile.'},
+  {name:'Smile Whitening',            url:'teeth-whitening.html',       cat:1, ic:'sparkle', desc:'Professional whitening options to brighten stained or dull teeth.'},
+  {name:'SureSmile® Clear Aligners',  url:'clear-orthodontics.html',    cat:1, ic:'align',   desc:'Clear aligner treatment to straighten teeth without traditional braces.'},
+  {name:'Dental Implants',            url:'dental-implants.html',       cat:2, ic:'implant', desc:'A long-term way to replace missing teeth that looks and functions like your own.'},
+  {name:'Root Canals',                url:'root-canals.html',           cat:2, ic:'root',    desc:'Root canal therapy to save an infected tooth — often followed by a crown for protection.'},
+  {name:'Surgical Care',              url:'oral-surgery.html',          cat:2, ic:'shield',  desc:'In-office surgical procedures, including extractions, handled with care.'},
+  {name:'TMJ Therapy',                url:'tmj-therapy.html',           cat:2, ic:'jaw',     desc:'Treatment for jaw joint pain and tension, including BOTOX® for TMJ and facial myofascial pain.'},
+  {name:'Facial Esthetics',           url:'facial-esthetics.html',      cat:3, ic:'face',    desc:'BOTOX® and dermal filler treatments provided by Dr. Dominique Askew Shamburger.'}
+];
+
+const DOCTORS = [
+  {name:'Dr. Carl M. Shamburger, Jr.', cred:'DMD', url:'dr-carl-shamburger.html', mono:'CS',
+   school:'UAB School of Dentistry, DMD (2012)',
+   facts:['B.S. in Chemistry, summa cum laude — Alabama A&M University (2008)','American Dental Association · Academy of General Dentistry · National Dental Association','Volunteer adjunct faculty, UAB School of Dentistry','Grew up in Wilcox County, AL — loves cooking, travel and sports']},
+  {name:'Dr. Dominique Askew Shamburger', cred:'DDS', url:'dr-dominique-askew-shamburger.html', mono:'DS',
+   school:'University of Tennessee Health Science Center, DDS',
+   facts:['B.S. in Biology with honors — Howard University','Board of Trustees, Alabama Dental Association (Second District)','American Academy of Facial Esthetics — trained in BOTOX® & dermal fillers','Birmingham native · fitness enthusiast and youth mentor']}
+];
+
+const TEAM = [
+  ['Rachel','Lead Assistant / Hygienist','rachel'],['Shijuana','Clinical Administrator / Hygienist','shijuana'],
+  ['Milissa','Office Administrator','milissa'],['Tiffany','Senior Front Office Specialist','tiffany'],
+  ['Mika','Front Office Specialist','mika'],['Daisy','Dental Assistant','daisy'],
+  ['Mariana','Dental Assistant','mariana'],['Tyecha “Shai”','Dental Assistant','tyecha']
+];
+
+// Real testimonials from /reviews.html (short excerpts — paste full text from the site before launch)
+const REVIEWS = [
+  {n:'Krystal A.',  t:"Both Dr. Shamburger's are phenomenal, incredibly caring, well-trained, and exceptional doctors."},
+  {n:'Adrienne F.', t:"Wonderful experience for my son & I. And I'm scared of the dentist!"},
+  {n:'Kenneth W.',  t:"I haven't been to the dentist in nearly twenty years. Everyone was friendly and professional."},
+  {n:'Raquel T.',   t:'Dr. Dominique and her staff were absolutely outstanding. The atmosphere was completely warm and welcoming.'},
+  {n:'Ashley S.',   t:"Dr. Carl Shamburger does some of the most beautiful dental work I've seen."},
+  {n:'Shunta W.',   t:'I love them and because I love them my whole family has switched to their office.'},
+  {n:'Robert D.',   t:'They both made me feel welcome, gave me honest and professional feedback and advice, and presented their facilities well.'},
+  {n:'Cecilia T.',  t:'My appointment was great! Staff was timely and courteous. Love the spacious and very clean office.'},
+  {n:'Laquanda G.', t:'Such a wonderful and caring staff! My son enjoyed his first visit with them. Professionalism at its Best!'},
+  {n:'Jennifer H.', t:'My family and I were greeted by both Doctors. They were very pleasant and personable!!!'},
+  {n:'Teonda E.',   t:"Thrilled to be a patient! I'm big on customer service & hospitality and was not disappointed."},
+  {n:'Kierra W.',   t:'Great customer care here everybody! This was my first visit and I felt welcomed and comfortable'}
+];
+
+const RESOURCES = [
+  {t:'New patient forms', d:'Download and fill in the registration forms before your first visit.', url:'pdf/PtRegistrationForms.pdf', tone:'bg-blush-200', ic:'tooth'},
+  {t:'Your first visit', d:'A complete assessment, x-rays and photos as needed, and a clear plan.', url:'new-patients.html', tone:'bg-apricot-200', ic:'kid'},
+  {t:'Financial options', d:'Major cards, plus financing through Cherry, CareCredit and LendingClub.', url:'financial-options.html', tone:'bg-plum-100', ic:'shield'},
+  {t:'Dental Savings Plan', d:'No insurance? A yearly plan for preventive care, with discounts on other services.', url:'dental-savings-plan.html', tone:'bg-sage-100', ic:'sparkle'}
+];
+
+const TIPS = [
+  {t:'Oral cancer update', c:'Prevention', d:'Risk factors, warning signs, and why screenings matter at routine exams.', span:'md:col-span-4', dark:true},
+  {t:'Dental x-rays', c:'Imaging', d:'How x-rays find hidden decay and track jaw and tooth development.', span:'md:col-span-2'},
+  {t:'What is a root canal?', c:'Treatment', d:'When therapy saves an infected tooth — and why a crown often follows.', span:'md:col-span-2'},
+  {t:'Oral & systemic health', c:'Whole-body', d:'How gum health may relate to heart disease, diabetes and arthritis.', span:'md:col-span-2'},
+  {t:'Better brushing & flossing', c:'Home care', d:'Simple technique tips and when to replace your toothbrush.', span:'md:col-span-2'},
+  {t:'Healthy habits with your children', c:'Kids', d:'Making brushing fun and how often kids should visit.', span:'md:col-span-6', wide:true}
+];
+
+const SOCIAL = [
+  ['Facebook','https://www.facebook.com/Montgomery-Dental-Arts-1078670382212565/','f'],
+  ['X (Twitter)','https://twitter.com/ALdentalfamily','𝕏'],
+  ['LinkedIn','https://www.linkedin.com/company/montgomery-dental-arts','in'],
+  ['Instagram','https://www.instagram.com/montgomerydentalarts/','ig'],
+  ['Google','https://g.page/montgomerydentalarts','G']
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fmt = m => { const h = Math.floor(m/60), mm = m%60; return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`; };
+const arrow = '<svg class="arrow h-4 w-4 -rotate-45 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H3.75A.75.75 0 0 1 3 10Z"/></svg>';
+
+/* ---------- time in the clinic's time zone ---------- */
+function chiNow(){
+  const p = {};
+  new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false,weekday:'short'})
+    .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+  return {y:+p.year, m:+p.month, d:+p.day, wd, min:(+p.hour % 24)*60 + (+p.minute)};
+}
+function openStatus(){
+  const n = chiNow(), h = HOURS[n.wd];
+  if (h && n.min >= h[0] && n.min < h[1]) return {open:true, long:`Open now · until ${fmt(h[1])}`, short:'Open now'};
+  if (h && n.min < h[0]) return {open:false, long:`Closed · opens today at ${fmt(h[0])}`, short:`Opens ${fmt(h[0])}`};
+  for (let i=1;i<=7;i++){ const wd=(n.wd+i)%7; if (HOURS[wd]) {
+    const day = i===1 ? 'tomorrow' : DAYS[wd];
+    return {open:false, long:`Closed · opens ${day} at ${fmt(HOURS[wd][0])}`, short:`Opens ${i===1?'tomorrow':DAYS[wd].slice(0,3)} ${fmt(HOURS[wd][0])}`}; } }
+}
+function paintStatus(){
+  const s = openStatus(), n = chiNow(), h = HOURS[n.wd];
+  $$('.js-status').forEach(e => e.textContent = s.long);
+  $$('.js-status-short').forEach(e => e.textContent = s.short);
+  $$('.js-dot').forEach(e => { e.classList.toggle('bg-emerald-400', s.open); e.classList.toggle('bg-plum-300', !s.open); });
+  $$('.js-today').forEach(e => e.textContent = h ? `${DAYS[n.wd]} ${fmt(h[0])} – ${fmt(h[1])}` : `${DAYS[n.wd]} · closed`);
+  const list = [1,2,3,4,5,6,0].map(d => `<li class="flex justify-between gap-4 rounded-xl px-3 py-1.5 ${d===n.wd?'bg-plum-900 text-white font-semibold':''}"><span>${DAYS[d]}</span><span class="whitespace-nowrap">${HOURS[d]?fmt(HOURS[d][0])+' – '+fmt(HOURS[d][1]):'Closed'}</span></li>`).join('');
+  $('#hrsList').innerHTML = list;
+  $('#ftHours').innerHTML = list.replace(/bg-plum-900 text-white/g,'bg-white/10 text-white');
+}
+paintStatus(); setInterval(paintStatus, 60000);
+
+/* ---------- header: shrink, hide on scroll down ---------- */
+const hdr = $('#hdr'); let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  hdr.classList.toggle('scrolled', y > 40);
+  const menuOpen = $('#megaBtn').getAttribute('aria-expanded') === 'true';
+  hdr.classList.toggle('hide', y > lastY && y > 320 && !menuOpen);
+  lastY = y;
+}, {passive:true});
+
+/* ---------- mega menu ---------- */
+$('#megaCols').innerHTML = CATS.map((c,ci) => {
+  const items = SERVICES.filter(s => s.cat===ci);
+  return `<div class="rounded-2xl p-3 ${ci===4?'':''}">
+    <a href="${SITE+c.url}" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-plum-500 hover:text-plum-900">${esc(c.name)}</a>
+    <ul class="mt-2 space-y-0.5">${items.map(s => `<li><a href="${SITE+s.url}" class="group flex min-h-[44px] items-center gap-3 rounded-xl px-2 hover:bg-blush-100"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg ${c.tone}">${icon(s.ic,'h-5 w-5')}</span><span class="text-[15px] font-medium">${esc(s.name)}</span></a></li>`).join('')
+      || `<li><a href="${SITE+c.url}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-2 hover:bg-blush-100"><span class="grid h-9 w-9 place-items-center rounded-lg ${c.tone}">${icon('sedation','h-5 w-5')}</span><span class="text-[15px] font-medium">Relaxed, comfortable visits</span></a></li>`}</ul></div>`;
+}).join('');
+const mega = $('#mega'), megaBtn = $('#megaBtn'); let megaT;
+function setMega(open){
+  megaBtn.setAttribute('aria-expanded', open);
+  megaBtn.querySelector('svg').style.transform = open ? 'rotate(180deg)' : '';
+  mega.classList.toggle('invisible', !open); mega.classList.toggle('opacity-0', !open);
+  mega.classList.toggle('translate-y-2', !open); mega.classList.toggle('pointer-events-none', !open);
+}
+megaBtn.addEventListener('click', () => setMega(megaBtn.getAttribute('aria-expanded') !== 'true'));
+[megaBtn, mega].forEach(el => {
+  el.addEventListener('mouseenter', () => { clearTimeout(megaT); setMega(true); });
+  el.addEventListener('mouseleave', () => { megaT = setTimeout(() => setMega(false), 180); });
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape' && megaBtn.getAttribute('aria-expanded')==='true'){ setMega(false); megaBtn.focus(); } });
+document.addEventListener('click', e => { if (!mega.contains(e.target) && !megaBtn.contains(e.target)) setMega(false); });
+
+/* ---------- drawer ---------- */
+$('#accList').innerHTML = SERVICES.map(s => `<li><a href="${SITE+s.url}" class="flex min-h-[44px] items-center gap-3 py-1">${icon(s.ic,'h-5 w-5 text-plum-500')}${esc(s.name)}</a></li>`).join('')
+  + `<li><a href="${SITE}sedation-dentistry.html" class="flex min-h-[44px] items-center gap-3 py-1">${icon('sedation','h-5 w-5 text-plum-500')}Sedation Dentistry</a></li>`;
+const drawer = $('#drawer'), scrim = $('#scrim'), menuBtn = $('#menuBtn');
+function openDrawer(){
+  drawer.hidden = false; scrim.classList.remove('hidden');
+  requestAnimationFrame(() => { drawer.classList.remove('translate-x-full'); drawer.classList.add('open'); scrim.classList.remove('opacity-0'); });
+  document.body.style.overflow = 'hidden'; menuBtn.setAttribute('aria-expanded','true');
+  setTimeout(() => $('#drawerClose').focus(), 60);
+}
+function closeDrawer(){
+  drawer.classList.add('translate-x-full'); drawer.classList.remove('open'); scrim.classList.add('opacity-0');
+  document.body.style.overflow = ''; menuBtn.setAttribute('aria-expanded','false');
+  setTimeout(() => { drawer.hidden = true; scrim.classList.add('hidden'); }, reduce ? 0 : 450);
+  menuBtn.focus();
+}
+menuBtn.addEventListener('click', openDrawer);
+$('#drawerClose').addEventListener('click', closeDrawer);
+scrim.addEventListener('click', closeDrawer);
+drawer.addEventListener('click', e => { if (e.target.closest('a')) closeDrawer(); });
+drawer.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+  if (e.key === 'Tab'){ // focus trap
+    const f = $$('a,button', drawer).filter(x => x.offsetParent !== null);
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length-1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+$('#accBtn').addEventListener('click', e => {
+  const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); b.querySelector('svg').style.transform = open ? 'rotate(45deg)' : '';
+  $('#accPanel').style.gridTemplateRows = open ? '1fr' : '0fr';
+});
+
+/* ---------- marquee ---------- */
+const pill = (s,i) => `<a href="${SITE+s.url}" class="mx-2 inline-flex shrink-0 items-center gap-3 rounded-full ${i%3===0?'bg-plum-900 text-white':i%3===1?'bg-white':'bg-blush-200'} px-6 py-4 font-display text-xl">${icon(s.ic,'h-5 w-5')}${esc(s.name)}</a>`;
+const half = Math.ceil(SERVICES.length/2);
+const rowA = SERVICES.slice(0,half), rowB = SERVICES.slice(half);
+$('#mq1').innerHTML = [...rowA,...rowA,...rowA,...rowA].map(pill).join('');
+$('#mq2').innerHTML = [...rowB,...rowB,...rowB,...rowB].map((s,i)=>pill(s,i+1)).join('');
+
+/* ---------- services tabs ---------- */
+const tabs = $('#svcTabs'), panel = $('#svcPanel'); let svcI = 0;
+tabs.innerHTML = SERVICES.map((s,i) => `<button role="tab" id="tab-${i}" aria-controls="svcPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}"
+  class="svc-tab group flex min-h-[48px] shrink-0 items-center gap-3 rounded-2xl border border-transparent px-4 py-3 text-left font-medium transition-colors lg:w-full aria-selected:border-plum-900 aria-selected:bg-plum-900 aria-selected:text-white hover:bg-blush-100 aria-selected:hover:bg-plum-900">
+  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl ${CATS[s.cat].tone} text-plum-900">${icon(s.ic,'h-5 w-5')}</span><span class="whitespace-nowrap lg:whitespace-normal">${esc(s.name)}</span></button>`).join('');
+function showSvc(i, focus){
+  svcI = (i + SERVICES.length) % SERVICES.length;
+  $$('[role=tab]', tabs).forEach((t,k) => { t.setAttribute('aria-selected', k===svcI); t.tabIndex = k===svcI ? 0 : -1; });
+  const t = $('#tab-'+svcI); if (focus) t.focus();
+  if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({left: t.offsetLeft - tabs.clientWidth/2 + t.offsetWidth/2, behavior: reduce?'auto':'smooth'});
+  panel.setAttribute('aria-labelledby','tab-'+svcI);
+  const s = SERVICES[svcI], c = CATS[s.cat];
+  const related = SERVICES.filter((x,k) => x.cat===s.cat && k!==svcI);
+  panel.innerHTML = `<div class="step-in grid h-full gap-6 rounded-[32px] ${c.tone} p-7 sm:p-10 md:grid-cols-5">
+    <div class="md:col-span-3">
+      <span class="grid h-16 w-16 place-items-center rounded-2xl bg-white shadow-soft">${icon(s.ic,'h-8 w-8')}</span>
+      <a href="${SITE+c.url}" class="mt-6 inline-block text-sm font-semibold text-plum-700 ul">${esc(c.name)}</a>
+      <h3 class="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-tight">${esc(s.name)}</h3>
+      <p class="mt-4 max-w-md text-lg leading-relaxed text-plum-800">${esc(s.desc)}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="${SITE+s.url}" class="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-plum-900 px-6 font-semibold text-white">Learn more ${arrow}</a>
+        <a href="#book" data-pick="${svcI}" class="inline-flex min-h-[48px] items-center rounded-full border border-plum-900/30 bg-white/60 px-6 font-semibold">Book this</a>
+      </div>
+    </div>
+    <div class="md:col-span-2">
+      <p class="text-sm font-semibold text-plum-700">${related.length ? 'Also in '+esc(c.name) : 'Related'}</p>
+      <ul class="mt-3 space-y-2">${(related.length?related:[{name:c.name,url:c.url,ic:s.ic}]).map(r => `<li><a href="${SITE+r.url}" class="group flex min-h-[48px] items-center justify-between gap-3 rounded-2xl bg-white/70 px-4 py-2 font-medium hover:bg-white"><span class="flex items-center gap-3">${icon(r.ic,'h-5 w-5 text-plum-500')}${esc(r.name)}</span>${arrow}</a></li>`).join('')}</ul>
+    </div></div>`;
+}
+tabs.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) showSvc(+t.id.split('-')[1]); });
+tabs.addEventListener('keydown', e => {
+  const k = e.key;
+  if (['ArrowDown','ArrowRight'].includes(k)) { e.preventDefault(); showSvc(svcI+1, true); }
+  if (['ArrowUp','ArrowLeft'].includes(k))   { e.preventDefault(); showSvc(svcI-1, true); }
+  if (k==='Home') { e.preventDefault(); showSvc(0, true); }
+  if (k==='End')  { e.preventDefault(); showSvc(SERVICES.length-1, true); }
+});
+showSvc(0);
+
+/* ---------- doctors ---------- */
+$('#docCards').innerHTML = DOCTORS.map((d,i) => `
+  <article data-reveal style="--d:${i*120}ms" class="spot group relative overflow-hidden rounded-[28px] border border-white/10 bg-plum-900 p-7 sm:p-9">
+    <div class="flex items-start justify-between gap-4">
+      <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-apricot-400 font-display text-xl italic text-plum-900">${d.mono}</span>
+      <span class="rounded-full border border-apricot-300/50 px-3 py-1 text-xs font-semibold text-apricot-300">${d.cred}</span>
+    </div>
+    <h3 class="mt-6 font-display text-3xl">${esc(d.name)}</h3>
+    <p class="mt-1 text-plum-100">${esc(d.school)}</p>
+    <div class="doc-more grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
+      <ul class="overflow-hidden">${d.facts.map(f => `<li class="mt-3 flex gap-3 text-[15px] text-plum-100"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-apricot-400"></span>${esc(f)}</li>`).join('')}</ul>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button type="button" class="doc-toggle min-h-[44px] rounded-full border border-white/20 px-4 text-sm font-semibold ${fine?'hidden':''}" aria-expanded="false">Show details</button>
+      <a href="${SITE+d.url}" class="group/l inline-flex min-h-[44px] items-center gap-2 font-semibold text-apricot-300"><span class="ul">Full bio</span>${arrow}</a>
+    </div>
+  </article>`).join('');
+$$('.doc-toggle').forEach(b => b.addEventListener('click', () => {
+  const box = b.closest('article').querySelector('.doc-more'), open = b.getAttribute('aria-expanded') !== 'true';
+  box.style.gridTemplateRows = open ? '1fr' : ''; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide details' : 'Show details';
+}));
+
+/* ---------- team carousel ---------- */
+const track = $('#tmTrack');
+track.innerHTML = TEAM.map(([n,r,f],i) => `
+  <figure class="group w-[72vw] shrink-0 snap-start sm:w-[300px]">
+    <div class="aspect-[4/5] overflow-hidden rounded-[28px] bg-blush-200">
+      <img src="${IMG}team-${f}.jpg" alt="${esc(n)}, ${esc(r)}" draggable="false" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="imgFail(this)">
+    </div>
+    <figcaption class="mt-4"><p class="font-display text-2xl">${esc(n)}</p><p class="text-plum-500">${esc(r)}</p></figcaption>
+  </figure>`).join('');
+const step = () => (track.firstElementChild?.offsetWidth || 300) + 16;
+$('#tmPrev').onclick = () => track.scrollBy({left:-step(), behavior: reduce?'auto':'smooth'});
+$('#tmNext').onclick = () => track.scrollBy({left: step(), behavior: reduce?'auto':'smooth'});
+track.addEventListener('keydown', e => { if (e.key==='ArrowRight'){e.preventDefault();$('#tmNext').click();} if (e.key==='ArrowLeft'){e.preventDefault();$('#tmPrev').click();} });
+const tmBar = () => { const max = track.scrollWidth - track.clientWidth; const vis = track.clientWidth / track.scrollWidth;
+  $('#tmBar').style.width = Math.min(100, (vis + (max>0? track.scrollLeft/max : 1)*(1-vis))*100) + '%'; };
+track.addEventListener('scroll', tmBar, {passive:true}); addEventListener('resize', tmBar); tmBar();
+// mouse drag
+let drag = null;
+track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = {x:e.clientX, s:track.scrollLeft, moved:false}; track.style.scrollSnapType='none'; track.classList.add('cursor-grabbing'); });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx)>4) drag.moved = true; track.scrollLeft = drag.s - dx; });
+addEventListener('pointerup', () => { if (!drag) return; drag = null; track.style.scrollSnapType=''; track.classList.remove('cursor-grabbing'); });
+
+/* ---------- reviews slider ---------- */
+const RV_MS = 6500; let rvI = 0, rvPaused = false, rvStart = performance.now(), rvElapsed = 0;
+const initials = n => n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+$('#rvDots').innerHTML = REVIEWS.map((r,i) => `<button role="tab" aria-label="Review ${i+1} of ${REVIEWS.length}, ${esc(r.n)}" class="rv-dot grid h-11 w-6 place-items-center"><span class="block h-2 w-2 rounded-full bg-white/30 transition-all"></span></button>`).join('');
+function renderRv(dir){
+  const r = REVIEWS[rvI];
+  $('#rvFeat').innerHTML = `<div class="rv-in">
+    <svg class="h-12 w-12 text-apricot-400" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20 10C11 13 6 20 6 29v9h14V24h-7c0-5 3-8 8-9l-1-5Zm22 0c-9 3-14 10-14 19v9h14V24h-7c0-5 3-8 8-9l-1-5Z"/></svg>
+    <blockquote class="mt-6 font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.2]">“${esc(r.t)}”</blockquote>
+    <div class="mt-8 flex items-center gap-4">
+      <span class="grid h-14 w-14 place-items-center rounded-full bg-plum-900 font-semibold text-apricot-300">${initials(r.n)}</span>
+      <div><p class="font-semibold">${esc(r.n)}</p><p class="text-sm text-plum-500">Patient testimonial · montgomerydentalarts.com</p></div>
+    </div></div>`;
+  const next = [1,2].map(k => REVIEWS[(rvI+k)%REVIEWS.length]);
+  $('#rvSide').innerHTML = next.map((x,k) => `<button type="button" data-go="${(rvI+k+1)%REVIEWS.length}" class="rv-in ${k===1?'hidden lg:block':''} flex-1 rounded-[28px] border border-white/10 bg-white/5 p-6 text-left transition hover:bg-white/10" style="animation-delay:${(k+1)*90}ms">
+     <p class="text-xs font-semibold uppercase tracking-[.16em] text-apricot-300">Up next</p>
+     <p class="mt-3 line-clamp-4 text-lg leading-snug text-plum-100">“${esc(x.t)}”</p>
+     <p class="mt-4 font-semibold">${esc(x.n)}</p></button>`).join('');
+  $('#rvCount').textContent = `${String(rvI+1).padStart(2,'0')} / ${String(REVIEWS.length).padStart(2,'0')}`;
+  $$('.rv-dot').forEach((d,k) => { d.setAttribute('aria-selected', k===rvI); const s=d.firstElementChild; s.className = 'block h-2 rounded-full transition-all ' + (k===rvI ? 'w-6 bg-apricot-400' : 'w-2 bg-white/30'); });
+}
+function goRv(i){ rvI = (i + REVIEWS.length) % REVIEWS.length; rvElapsed = 0; rvStart = performance.now(); renderRv(); }
+$('#rvPrev').onclick = () => goRv(rvI-1);
+$('#rvNext').onclick = () => goRv(rvI+1);
+$('#rvDots').addEventListener('click', e => { const d = e.target.closest('.rv-dot'); if (d) goRv($$('.rv-dot').indexOf(d)); });
+$('#rvSide').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goRv(+b.dataset.go); });
+const rvSec = $('#reviews');
+rvSec.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key==='ArrowRight') goRv(rvI+1); if (e.key==='ArrowLeft') goRv(rvI-1); });
+const pause = v => () => { if (v && !rvPaused) rvElapsed += performance.now() - rvStart; if (!v && rvPaused) rvStart = performance.now(); rvPaused = v; };
+['mouseenter','focusin','touchstart'].forEach(ev => $('#rvStage').addEventListener(ev, pause(true), {passive:true}));
+['mouseleave','focusout'].forEach(ev => $('#rvStage').addEventListener(ev, pause(false)));
+$('#rvStage').addEventListener('touchend', () => setTimeout(pause(false), 2500), {passive:true});
+// swipe / drag on featured card
+let sw = null;
+$('#rvFeat').addEventListener('pointerdown', e => sw = {x:e.clientX});
+$('#rvFeat').addEventListener('pointerup', e => { if (!sw) return; const dx = e.clientX - sw.x; sw = null; if (Math.abs(dx) > 50) goRv(rvI + (dx<0?1:-1)); });
+let rvVisible = false;
+new IntersectionObserver(es => es.forEach(x => rvVisible = x.isIntersecting)).observe(rvSec);
+(function tick(now){
+  const t = rvPaused || !rvVisible || reduce ? rvElapsed : rvElapsed + (now - rvStart);
+  if (!rvPaused && rvVisible && !reduce && t >= RV_MS) goRv(rvI+1);
+  if (!rvVisible && !rvPaused) { rvElapsed = t; rvStart = now; }
+  $('#rvBar').style.width = Math.min(100, t / RV_MS * 100) + '%';
+  requestAnimationFrame(tick);
+})(performance.now());
+renderRv();
+
+/* ---------- booking wizard ---------- */
+const W = {step:1, pt:'new', svc:null, date:null, time:null, flex:false};
+const NAMES = ['Service','Date & time','Your details','Review'];
+const BOOK_SVC = [...SERVICES.map(s => ({name:s.name, ic:s.ic, tone:CATS[s.cat].tone})), {name:'Not sure yet', ic:'sparkle', tone:'bg-blush-100'}];
+$('#wzSvc').innerHTML = BOOK_SVC.map((s,i) => `<button type="button" role="radio" aria-checked="false" data-svc="${i}"
+  class="group flex min-h-[64px] items-center gap-3 rounded-2xl border-2 border-plum-100 bg-white p-3 text-left text-[15px] font-medium transition hover:-translate-y-0.5 hover:border-plum-300 aria-checked:border-plum-900 aria-checked:bg-blush-50">
+  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl ${s.tone}">${icon(s.ic,'h-5 w-5')}</span>${esc(s.name)}</button>`).join('');
+$('#wzSvc').addEventListener('click', e => { const b = e.target.closest('[data-svc]'); if (!b) return; W.svc = +b.dataset.svc;
+  $$('[data-svc]').forEach(x => x.setAttribute('aria-checked', x===b)); $('#e1').classList.add('hidden'); sum(); });
+$$('[data-pt]').forEach(b => b.addEventListener('click', () => { W.pt = b.dataset.pt;
+  $$('[data-pt]').forEach(x => { const on = x===b; x.setAttribute('aria-checked', on); x.classList.toggle('bg-plum-900', on); x.classList.toggle('text-white', on); }); sum(); }));
+document.addEventListener('click', e => { const p = e.target.closest('[data-pick]'); if (!p) return;
+  const b = $(`[data-svc="${p.dataset.pick}"]`); if (b) b.click(); });
+
+// dates: next 28 days in clinic time; closed days disabled from real hours
+const now0 = chiNow(); const DATES = [];
+for (let i=0;i<28;i++){ const d = new Date(Date.UTC(now0.y, now0.m-1, now0.d+i, 12)); const wd = d.getUTCDay(); const h = HOURS[wd];
+  const today = i===0; const slotsLeft = h && (!today || now0.min + 60 < h[1] - 30);
+  DATES.push({d, wd, open: !!(h && slotsLeft), today}); }
+const mon = d => d.toLocaleDateString('en-US',{month:'short', timeZone:'UTC'});
+$('#dateStrip').innerHTML = DATES.map((x,i) => `<button type="button" role="radio" aria-checked="false" data-di="${i}" ${x.open?'':'disabled'}
+  aria-label="${DAYS[x.wd]} ${mon(x.d)} ${x.d.getUTCDate()}${x.open?'':' — closed'}"
+  class="flex h-[84px] w-[64px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl border-2 text-sm transition ${x.open?'border-plum-100 bg-white hover:border-plum-300 aria-checked:border-plum-900 aria-checked:bg-plum-900 aria-checked:text-white':'cursor-not-allowed border-transparent bg-plum-100/40 text-plum-300 line-through'}">
+  <span class="text-xs">${x.today?'Today':DAYS[x.wd].slice(0,3)}</span><span class="font-display text-2xl leading-none">${x.d.getUTCDate()}</span><span class="text-[11px]">${mon(x.d)}</span></button>`).join('');
+$('#dsPrev').onclick = () => $('#dateStrip').scrollBy({left:-280, behavior:'smooth'});
+$('#dsNext').onclick = () => $('#dateStrip').scrollBy({left: 280, behavior:'smooth'});
+function renderSlots(){
+  const box = $('#slots');
+  if (W.date === null){ box.innerHTML = '<p class="rounded-2xl bg-blush-100 px-4 py-6 text-center text-sm text-plum-700">Select a day above to see times.</p>'; return; }
+  const x = DATES[W.date], h = HOURS[x.wd]; const all = [];
+  for (let m=h[0]; m<=h[1]-30; m+=30) if (!x.today || m > now0.min + 60) all.push(m);
+  const grp = [['Morning', all.filter(m => m<720)], ['Afternoon', all.filter(m => m>=720)]].filter(g => g[1].length);
+  box.innerHTML = grp.map(([g,ms]) => `<div><p class="text-sm font-semibold text-plum-500">${g}</p>
+    <div class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">${ms.map(m => `<button type="button" data-tm="${m}" aria-pressed="${W.time===m}"
+    class="min-h-[44px] rounded-xl border-2 border-plum-100 bg-white text-sm font-semibold transition hover:border-plum-300 aria-pressed:border-plum-900 aria-pressed:bg-plum-900 aria-pressed:text-white">${fmt(m)}</button>`).join('')}</div></div>`).join('');
+}
+$('#dateStrip').addEventListener('click', e => { const b = e.target.closest('[data-di]'); if (!b || b.disabled) return; W.date = +b.dataset.di; W.time = null;
+  $$('[data-di]').forEach(x => x.setAttribute('aria-checked', x===b)); renderSlots(); sum(); });
+$('#slots').addEventListener('click', e => { const b = e.target.closest('[data-tm]'); if (!b) return; W.time = +b.dataset.tm;
+  $$('[data-tm]').forEach(x => x.setAttribute('aria-pressed', x===b)); $('#e2').classList.add('hidden'); sum(); });
+$('#flex').addEventListener('change', e => { W.flex = e.target.checked; $('#e2').classList.add('hidden'); sum(); });
+renderSlots();
+
+// phone auto-format
+$('#fPhone').addEventListener('input', e => { const d = e.target.value.replace(/\D/g,'').slice(0,10);
+  e.target.value = d.length>6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length>3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d; });
+
+const dateLabel = () => W.date===null ? '' : `${DAYS[DATES[W.date].wd].slice(0,3)}, ${mon(DATES[W.date].d)} ${DATES[W.date].d.getUTCDate()}`;
+const whenLabel = () => W.flex && W.time===null ? 'Flexible — first available' : [dateLabel(), W.time!==null?fmt(W.time):''].filter(Boolean).join(' · ') || 'Flexible';
+function sum(){
+  const chips = [W.pt==='new'?'New patient':'Existing patient', W.svc!==null?BOOK_SVC[W.svc].name:null, (W.date!==null||W.flex)?whenLabel():null].filter(Boolean);
+  $('#wzSum').innerHTML = chips.map(c => `<span class="rounded-full bg-blush-100 px-3 py-1 font-medium">${esc(c)}</span>`).join('');
+}
+sum();
+
+function fieldErr(id, bad){ const el = $(id); el.classList.toggle('border-red-600', bad); el.setAttribute('aria-invalid', bad); el.parentElement.querySelector('.err').classList.toggle('invisible', !bad); return bad; }
+function validate(s){
+  if (s===1 && W.svc===null){ $('#e1').classList.remove('hidden'); return false; }
+  if (s===2 && !(W.flex || (W.date!==null && W.time!==null))){ $('#e2').classList.remove('hidden'); return false; }
+  if (s===3){
+    const bad = [
+      fieldErr('#fFirst', !$('#fFirst').value.trim()),
+      fieldErr('#fLast', !$('#fLast').value.trim()),
+      fieldErr('#fPhone', $('#fPhone').value.replace(/\D/g,'').length !== 10),
+      fieldErr('#fEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#fEmail').value.trim()))
+    ];
+    const c = !$('#fConsent').checked; $('#eConsent').classList.toggle('hidden', !c);
+    if (bad.some(Boolean) || c){ const first = $('[aria-invalid="true"]') || $('#fConsent'); first.focus(); return false; }
+  }
+  return true;
+}
+const RULES = {'#fFirst':v=>!v.trim(), '#fLast':v=>!v.trim(), '#fPhone':v=>v.replace(/\D/g,'').length!==10, '#fEmail':v=>!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())};
+Object.keys(RULES).forEach(id => $(id).addEventListener('blur', () => { if ($(id).getAttribute('aria-invalid')==='true') fieldErr(id, RULES[id]($(id).value)); }));
+$('#fConsent').addEventListener('change', e => { if (e.target.checked) $('#eConsent').classList.add('hidden'); });
+
+function renderReview(){
+  const pref = ($('input[name=pref]:checked')||{}).value;
+  const cards = [
+    {s:1, t:'Service', v:`${BOOK_SVC[W.svc].name}<br><span class="text-plum-500">${W.pt==='new'?'New':'Existing'} patient</span>`},
+    {s:2, t:'When', v:esc(whenLabel())},
+    {s:3, t:'Contact', v:`${esc($('#fFirst').value)} ${esc($('#fLast').value)}<br><span class="text-plum-500">${esc($('#fPhone').value)} · prefers ${esc(pref)}</span>`}
+  ];
+  $('#review').innerHTML = cards.map(c => `<div class="rounded-2xl bg-blush-100 p-5"><div class="flex items-center justify-between"><p class="text-sm font-semibold text-plum-500">${c.t}</p>
+    <button type="button" data-edit="${c.s}" class="min-h-[44px] rounded-full px-3 text-sm font-semibold underline underline-offset-4">Edit</button></div><p class="mt-1 font-medium">${c.v}</p></div>`).join('');
+}
+$('#review').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) go(+b.dataset.edit); });
+
+function go(s){
+  W.step = s;
+  $$('#wiz [data-step]').forEach(f => { const on = +f.dataset.step === s; f.classList.toggle('hidden', !on); if (on){ f.classList.remove('step-in'); void f.offsetWidth; f.classList.add('step-in'); } });
+  $('#wzLabel').textContent = `Step ${s} of 4`; $('#wzName').textContent = NAMES[s-1];
+  $('#wzBar').style.width = (s/4*100) + '%';
+  $('#wzBack').classList.toggle('invisible', s===1);
+  $('#wzNext').innerHTML = s===4 ? 'Send request' : 'Continue →';
+  if (s===4) renderReview();
+  const top = $('#wiz').getBoundingClientRect().top; if (top < 0) $('#wiz').scrollIntoView({behavior: reduce?'auto':'smooth'});
+}
+$('#wzNext').addEventListener('click', () => {
+  if (!validate(W.step)) return;
+  if (W.step < 4) return go(W.step+1);
+  // Honest preview: nothing is sent
+  $$('#wiz [data-step]').forEach(f => f.classList.add('hidden'));
+  $('#wzNav').classList.add('hidden'); $('#done').classList.remove('hidden'); $('#done').focus();
+  $('#wzBar').style.width = '100%'; $('#wzName').textContent = 'Preview';
+});
+$('#wzBack').addEventListener('click', () => go(Math.max(1, W.step-1)));
+$('#wiz').addEventListener('submit', e => e.preventDefault());
+$('#restart').addEventListener('click', () => {
+  $('#wiz').reset(); Object.assign(W, {svc:null, date:null, time:null, flex:false, pt:'new'});
+  $$('[data-svc],[data-di]').forEach(x => x.setAttribute('aria-checked','false')); $$('[data-pt]')[0].click();
+  renderSlots(); sum(); $('#done').classList.add('hidden'); $('#wzNav').classList.remove('hidden'); go(1);
+});
+$('#hrsBtn').addEventListener('click', e => { if (innerWidth >= 1024) return; const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); $('#hrsList').classList.toggle('hidden', !open); b.querySelector('span').textContent = open ? 'Hide' : 'Show'; });
+
+/* ---------- resources, tips, footer ---------- */
+$('#resGrid').innerHTML = RESOURCES.map((r,i) => `<a data-reveal style="--d:${i*80}ms" href="${SITE+r.url}" class="group flex min-h-[220px] flex-col justify-between rounded-[28px] ${r.tone} p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+  <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white">${icon(r.ic)}</span>
+  <span><span class="flex items-center justify-between font-display text-2xl">${esc(r.t)} ${arrow}</span><span class="mt-2 block text-sm text-plum-700">${esc(r.d)}</span></span></a>`).join('');
+$('#tipGrid').innerHTML = TIPS.map((t,i) => `<a data-reveal style="--d:${i*70}ms" href="${SITE}dental-tips.html" class="group ${t.span} ${t.dark?'spot bg-plum-900 text-white':t.wide?'bg-apricot-400':'bg-white'} flex min-h-[220px] flex-col justify-between rounded-[28px] p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+  <span class="flex items-center justify-between"><span class="rounded-full ${t.dark?'bg-white/10 text-apricot-300':'bg-blush-100 text-plum-700'} px-3 py-1 text-xs font-semibold">${esc(t.c)}</span>
+  <span class="grid h-11 w-11 place-items-center rounded-full ${t.dark?'bg-apricot-400 text-plum-900':'bg-plum-900 text-white'} transition-transform duration-300 group-hover:rotate-45">↗</span></span>
+  <span><span class="block font-display ${t.dark||t.wide?'text-[clamp(1.7rem,3vw,2.6rem)]':'text-2xl'} leading-tight">${esc(t.t)}</span><span class="mt-2 block max-w-xl text-[15px] ${t.dark?'text-plum-100':'text-plum-700'}">${esc(t.d)}</span></span></a>`).join('');
+$('#ftSvc').innerHTML = CATS.map(c => `<li><a class="ul" href="${SITE+c.url}">${esc(c.name)}</a></li>`).join('');
+$('#social').innerHTML = SOCIAL.map(([n,u,g]) => `<a href="${u}" aria-label="${n}" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-apricot-400 hover:text-plum-900">${g}</a>`).join('');
+$('#yr').textContent = new Date().getFullYear();
+$('#toTop').onclick = () => { scrollTo({top:0, behavior: reduce?'auto':'smooth'}); $('#main').focus?.(); };
+
+/* ---------- motion: split text, reveal, count-up ---------- */
+$$('[data-split]').forEach(h => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(' '); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--d', (i++*70)+'ms');
+        w.append(s); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== 'svg') walk(n);
+  });
+  walk(h); h.classList.add('split');
+});
+const countUp = el => { const end = +el.dataset.count; if (reduce) { el.textContent = end; return; }
+  const t0 = performance.now(); const f = now => { const p = Math.min(1,(now-t0)/1400); el.textContent = Math.round(end*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  e.target.classList.add('in'); $$('[data-count]', e.target).forEach(countUp); io.unobserve(e.target); }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+$$('[data-reveal],[data-split]').forEach(el => io.observe(el));
+
+/* ---------- HERO: slideshow, word cycler, 3D tilt, scroll depth ---------- */
+const SLIDES = [
+  {src:IMG+'banner/banner-alt.jpg', alt:'Dr. Carl Shamburger and Dr. Dominique Askew Shamburger', cap:'The doctors'},
+  {src:IMG+'office/ot-05.jpg', alt:'Dental operatory at Montgomery Dental Arts', cap:'Treatment room'},
+  {src:IMG+'office/ot-02.jpg', alt:'Montgomery Dental Arts reception area', cap:'Reception'},
+  {src:IMG+'office/ot-07.jpg', alt:'Digital dental technology', cap:'Digital technology'},
+  {src:IMG+'office/ot-01.jpg', alt:'Dental office building exterior', cap:'Our office'}
+];
+const HS_MS = 5500; let hsI = 0, hsPlay = !reduce, hsT0 = performance.now(), hsAcc = 0;
+$('#heroSlides').innerHTML = SLIDES.map((s,i) => `<div class="slide ${i===0?'on':''}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}: ${esc(s.cap)}">
+  <img src="${s.src}" alt="${esc(s.alt)}" decoding="async" ${i===0?'fetchpriority="high"':'loading="lazy"'} class="sharp" onerror="imgFail(this)"></div>`).join('');
+$('#heroThumbs').innerHTML = SLIDES.map((s,i) => `<button type="button" role="tab" aria-selected="${i===0}" data-hs="${i}"
+  class="hthumb relative min-h-[44px] shrink-0 overflow-hidden rounded-full border border-plum-200 bg-white/70 px-4 text-sm font-medium backdrop-blur aria-selected:border-plum-900 aria-selected:text-white">
+  <span class="fill absolute inset-0 bg-plum-900"></span><span class="relative whitespace-nowrap">${esc(s.cap)}</span></button>`).join('');
+function goSlide(i){
+  hsI = (i + SLIDES.length) % SLIDES.length; hsAcc = 0; hsT0 = performance.now();
+  $$('#heroSlides .slide').forEach((s,k) => s.classList.toggle('on', k===hsI));
+  $$('.hthumb').forEach((b,k) => { b.setAttribute('aria-selected', k===hsI); b.querySelector('.fill').style.transform = k===hsI ? (hsPlay?'scaleX(0)':'scaleX(1)') : 'scaleX(0)'; });
+  $('#slideCap').textContent = SLIDES[hsI].cap; $('#slideNo').textContent = String(hsI+1).padStart(2,'0');
+}
+$('#heroThumbs').addEventListener('click', e => { const b = e.target.closest('[data-hs]'); if (b) goSlide(+b.dataset.hs); });
+$('#heroThumbs').addEventListener('keydown', e => { if (e.key==='ArrowRight'){ goSlide(hsI+1); $$('.hthumb')[hsI].focus(); } if (e.key==='ArrowLeft'){ goSlide(hsI-1); $$('.hthumb')[hsI].focus(); } });
+$('#heroPlay').addEventListener('click', e => { hsPlay = !hsPlay; if (hsPlay) hsT0 = performance.now(); else hsAcc += performance.now() - hsT0;
+  e.currentTarget.textContent = hsPlay ? '❚❚' : '▶'; e.currentTarget.setAttribute('aria-label', hsPlay ? 'Pause slideshow' : 'Play slideshow'); });
+let hsHover = false; $('#heroArt').addEventListener('mouseenter', () => { hsHover = true; hsAcc += performance.now() - hsT0; });
+$('#heroArt').addEventListener('mouseleave', () => { hsHover = false; hsT0 = performance.now(); });
+(function hsTick(now){
+  const run = hsPlay && !hsHover, t = run ? hsAcc + now - hsT0 : hsAcc;
+  if (run && t >= HS_MS) goSlide(hsI+1);
+  const f = $$('.hthumb')[hsI]?.querySelector('.fill'); if (f) f.style.transform = `scaleX(${hsPlay ? Math.min(1, t/HS_MS) : 1})`;
+  requestAnimationFrame(hsTick);
+})(performance.now());
+goSlide(0);
+
+// word cycler
+const cys = $$('.cy'); let cyI = 0;
+if (!reduce) setInterval(() => { const cur = cys[cyI]; cur.classList.remove('on'); cur.classList.add('out');
+  setTimeout(() => cur.classList.remove('out'), 650); cyI = (cyI+1) % cys.length; cys[cyI].classList.add('on'); }, 2400);
+
+// depth layers
+$$('#heroArt [data-z]').forEach(l => l.style.setProperty('--z', l.dataset.z));
+// scroll depth: frame drifts as hero leaves
+if (!reduce) addEventListener('scroll', () => { const y = Math.min(scrollY, 900); $('#tilt').style.translate = `0 ${y*-0.06}px`; }, {passive:true});
+
+// sharpness guard: flag any photo shown larger than its real pixels (so nothing is silently upscaled)
+document.addEventListener('load', e => { const im = e.target; if (im.tagName !== 'IMG' || !im.naturalWidth) return;
+  const need = im.clientWidth * Math.min(devicePixelRatio || 1, 2);
+  if (im.naturalWidth < need * .8) { im.dataset.lowres = im.naturalWidth + 'px'; console.info('[img] below display size:', im.src, im.naturalWidth, 'needs ~', Math.round(need)); } }, true);
+
+/* ---------- hover: magnetic buttons, spotlight, hero parallax ---------- */
+if (fine && !reduce){
+  $$('.magnetic').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
+      const a = b.querySelector('.arrow'); if (a) a.style.transform = 'rotate(0deg)'; });
+    b.addEventListener('mouseleave', () => { b.style.transform = ''; const a = b.querySelector('.arrow'); if (a) a.style.transform = ''; });
+  });
+  document.addEventListener('mousemove', e => { const s = e.target.closest && e.target.closest('.spot'); if (!s) return;
+    const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX-r.left)+'px'); s.style.setProperty('--my', (e.clientY-r.top)+'px'); });
+  const art = $('#heroArt'), tilt = $('#tilt');
+  art.addEventListener('mousemove', e => { const r = art.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    tilt.style.transform = `rotateY(${x*10}deg) rotateX(${-y*8}deg)`; });
+  art.addEventListener('mouseleave', () => tilt.style.transform = '');
+}
+// group-hover arrow rotate for links using .group
+$$('a.group, button.group').forEach(g => {
+  g.addEventListener('mouseenter', () => { const a = g.querySelector('.arrow'); if (a && !g.classList.contains('magnetic')) a.style.transform = 'rotate(0deg)'; });
+  g.addEventListener('mouseleave', () => { const a = g.querySelector('.arrow'); if (a && !g.classList.contains('magnetic')) a.style.transform = ''; });
+});
+}
+</script>
+</body>
+</html>
